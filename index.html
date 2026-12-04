@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroLab Ventures — Seed Capital Guided by Operational Rigor</title>
+  <meta name="description" content="AstroLab Ventures is a proposed €20M Seed-stage vehicle born from Venture Catalysts, blending Search Fund discipline, Angel agility, and Venture Capital scale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#002D62',
+              dark: '#001B3D',
+              light: '#0A3E7A',
+            },
+            astros: {
+              DEFAULT: '#EB6E1F',
+              hover: '#D65D12',
+              soft: '#FDF1E9',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Chakra Petch"', 'sans-serif'],
+            tech: ['"Space Grotesk"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .astrolabe-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-astrolabe {
+      animation: spinSlow 90s linear infinite;
+      transform-origin: center;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased selection:bg-astros selection:text-white">
+
+  <!-- Top Exploratory Banner -->
+  <div class="bg-navy-dark text-white/85 text-xs py-2.5 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-astros animate-pulse"></span>
+        <span>
+          <strong class="font-tech uppercase tracking-wider text-white">Pre-Launch Market Sounding:</strong> AstroLab Ventures is currently gauging Limited Partner interest ahead of formal structuring.
+        </span>
+      </div>
+      <a href="https://www.venture-catalysts.com" target="_blank" rel="noopener noreferrer" class="font-tech text-white hover:text-astros transition-colors font-medium tracking-wide shrink-0">
+        A Venture Catalysts Initiative →
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Minimalist Industrial Brand Logo -->
+      <a href="#" class="flex items-center gap-3.5 group" aria-label="AstroLab Ventures Home">
+        <svg class="w-11 h-11 shrink-0 transition-transform duration-500 group-hover:rotate-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="22" stroke="#002D62" stroke-width="3"/>
+          <line x1="11" y1="53" x2="25" y2="39" stroke="#EB6E1F" stroke-width="3.2" stroke-linecap="square"/>
+          <line x1="39" y1="25" x2="53" y2="11" stroke="#EB6E1F" stroke-width="3.2" stroke-linecap="square"/>
+          <circle cx="32" cy="32" r="5" fill="#EB6E1F"/>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-[22px] tracking-[0.06em] text-navy leading-none uppercase">
+            ASTRO<span class="text-astros">LAB</span>
+          </span>
+          <span class="font-tech text-[10px] font-semibold tracking-[0.42em] text-slate-500 uppercase mt-1.5">
+            Ventures
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 font-tech text-xs uppercase tracking-[0.14em] font-semibold text-slate-600">
+        <a href="#thesis" class="hover:text-navy transition-colors">Thesis</a>
+        <a href="#dna" class="hover:text-navy transition-colors">DNA & Track Record</a>
+        <a href="#parameters" class="hover:text-navy transition-colors">Parameters</a>
+        <a href="#brand" class="hover:text-navy transition-colors">Identity</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <a href="#lp-interest" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-astros hover:bg-astros-hover text-white font-tech uppercase tracking-[0.1em] text-xs font-semibold shadow-sm transition-all">
+          Express LP Interest
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-navy text-white astrolabe-grid">
+    <!-- Minimalist Geometric Astrolabe Watermark -->
+    <div class="pointer-events-none absolute -right-24 -top-20 w-[620px] h-[620px] opacity-15">
+      <svg class="w-full h-full animate-astrolabe" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="150" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="40" y1="360" x2="165" y2="235" stroke="#EB6E1F" stroke-width="2.5"/>
+        <line x1="235" y1="165" x2="360" y2="40" stroke="#EB6E1F" stroke-width="2.5"/>
+        <circle cx="200" cy="200" r="16" fill="#EB6E1F"/>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-24 lg:py-32">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 font-tech text-xs uppercase tracking-[0.14em] font-medium text-white/90 mb-8">
+          <span class="w-2 h-2 rounded-full bg-astros"></span>
+          <span>Venture Catalysts Initiative • Proposed ~€20M Seed Vehicle</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[0.02em] uppercase leading-[1.06] mb-6">
+          Precision navigation for <span class="text-astros">early-stage</span> value creation.
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-200 leading-relaxed max-w-2xl mb-10 font-light">
+          AstroLab Ventures bridges the operational discipline of a <strong class="font-semibold text-white">Search Fund</strong>, the founder-first agility of an <strong class="font-semibold text-white">Angel Fund</strong>, and the institutional structure of <strong class="font-semibold text-white">Venture Capital</strong>—backing sector-agnostic Seed companies with hands-on execution.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <a href="#lp-interest" class="inline-flex items-center justify-center px-7 py-4 rounded-lg bg-astros hover:bg-astros-hover text-white font-tech uppercase tracking-[0.1em] font-semibold text-sm shadow-lg shadow-black/20 transition-all">
+            Register Preliminary LP Interest
+          </a>
+          <a href="#thesis" class="inline-flex items-center justify-center px-7 py-4 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white font-tech uppercase tracking-[0.1em] font-medium text-sm transition-all">
+            Explore the Thesis
+          </a>
+        </div>
+      </div>
+
+      <!-- Key Metrics Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-20 pt-10 border-t border-white/15">
+        <div>
+          <div class="font-tech text-[11px] uppercase tracking-[0.2em] text-slate-300 mb-1.5">Target Fund Size</div>
+          <div class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white">~€20M</div>
+        </div>
+        <div>
+          <div class="font-tech text-[11px] uppercase tracking-[0.2em] text-slate-300 mb-1.5">Primary Stage</div>
+          <div class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-astros uppercase">Seed</div>
+        </div>
+        <div>
+          <div class="font-tech text-[11px] uppercase tracking-[0.2em] text-slate-300 mb-1.5">Sector Mandate</div>
+          <div class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white uppercase">Agnostic</div>
+        </div>
+        <div>
+          <div class="font-tech text-[11px] uppercase tracking-[0.2em] text-slate-300 mb-1.5">Operating Model</div>
+          <div class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white uppercase">Hands-On</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hybrid Thesis Section -->
+  <section id="thesis" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-16">
+        <span class="font-tech text-xs font-bold uppercase tracking-[0.28em] text-astros">Investment Thesis</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[0.02em] text-navy mt-3 mb-5">
+          Where Search Fund rigor meets Angel agility and VC scale.
+        </h2>
+        <p class="text-slate-600 text-lg leading-relaxed">
+          Early-stage companies rarely fail for lack of vision—they stall in the gap between product intuition and commercial execution. AstroLab Ventures is designed to close that gap by combining three complementary capital models under one institutional roof.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Pillar 1 -->
+        <div class="p-8 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-navy/30 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center font-display font-bold tracking-wider text-lg mb-6">
+            01
+          </div>
+          <h3 class="font-display text-xl font-bold uppercase tracking-[0.02em] text-navy mb-3">Search Fund Discipline</h3>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Deep operational due diligence, unit-economics clarity, governance rigor, and direct roll-up-your-sleeves involvement in commercial architecture, M&A readiness, and key enterprise accounts.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="p-8 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-astros/40 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-astros text-white flex items-center justify-center font-display font-bold tracking-wider text-lg mb-6">
+            02
+          </div>
+          <h3 class="font-display text-xl font-bold uppercase tracking-[0.02em] text-navy mb-3">Angel Fund Agility</h3>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Fast, high-conviction decision-making led by operators who have built, scaled, and exited companies themselves—backing exceptional founders before consensus forms.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="p-8 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-navy/30 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center font-display font-bold tracking-wider text-lg mb-6">
+            03
+          </div>
+          <h3 class="font-display text-xl font-bold uppercase tracking-[0.02em] text-navy mb-3">Venture Capital Structure</h3>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Institutional portfolio construction around a ~€20M Seed fund, enabling meaningful initial ownership alongside disciplined follow-on reserves for breakout performers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DNA & Track Record Section -->
+  <section id="dna" class="py-24 bg-slate-50 border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5">
+          <span class="font-tech text-xs font-bold uppercase tracking-[0.28em] text-astros">Genesis & Heritage</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[0.02em] text-navy mt-3 mb-5">
+            Born from the Venture Catalysts DNA.
+          </h2>
+          <p class="text-slate-600 leading-relaxed mb-6">
+            AstroLab Ventures inherits its methodology directly from <a href="https://www.venture-catalysts.com" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold underline decoration-astros decoration-2 underline-offset-4 hover:text-astros transition-colors">Venture Catalysts</a>—a venture studio and strategic advisory platform forged across two decades of building, transforming, and exiting businesses across diverse industries.
+          </p>
+          <p class="text-slate-600 leading-relaxed mb-8">
+            Because our operating track record spans deep-tech software, biotechnology, venture building, real assets, and consumer brands, AstroLab Ventures is intentionally <strong>sector-agnostic</strong>. We underwrite founder caliber, defensible differentiation, and clear paths to commercial scale.
+          </p>
+          <a href="https://www.venture-catalysts.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-tech uppercase tracking-[0.12em] text-xs font-bold text-navy hover:text-astros transition-colors">
+            Visit Venture Catalysts →
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-6">
+              <span class="font-tech text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">Selected Ventures Built, Scaled & Backed</span>
+              <span class="font-tech text-[11px] font-bold uppercase tracking-[0.16em] text-astros">Cross-Sector Proof</span>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+              <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-bold uppercase tracking-[0.03em] text-navy text-lg">Abyssal</h3>
+                  <p class="text-sm text-slate-600">Subsea digital-twin & autonomous visualization software • Co-founded, scaled globally, and acquired by Ocean Infinity.</p>
+                </div>
+                <span class="inline-flex self-start sm:self-center px-3 py-1 rounded-full font-tech uppercase tracking-wider text-[11px] font-semibold bg-navy/10 text-navy shrink-0">Deep-Tech / Exit</span>
+              </div>
+
+              <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-bold uppercase tracking-[0.03em] text-navy text-lg">Immunethep</h3>
+                  <p class="text-sm text-slate-600">Broad-spectrum antibacterial vaccines & immunotherapies backed by European and global non-dilutive grants.</p>
+                </div>
+                <span class="inline-flex self-start sm:self-center px-3 py-1 rounded-full font-tech uppercase tracking-wider text-[11px] font-semibold bg-astros-soft text-astros shrink-0">Biotech</span>
+              </div>
+
+              <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-bold uppercase tracking-[0.03em] text-navy text-lg">Matching Ventures</h3>
+                  <p class="text-sm text-slate-600">Strategic venture origination, capital syndication, and cross-border ecosystem partnerships.</p>
+                </div>
+                <span class="inline-flex self-start sm:self-center px-3 py-1 rounded-full font-tech uppercase tracking-wider text-[11px] font-semibold bg-navy/10 text-navy shrink-0">Venture Building</span>
+              </div>
+
+              <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-bold uppercase tracking-[0.03em] text-navy text-lg">Zumbidomus</h3>
+                  <p class="text-sm text-slate-600">Structured real-asset investment and development vehicle grounded in capital preservation and value creation.</p>
+                </div>
+                <span class="inline-flex self-start sm:self-center px-3 py-1 rounded-full font-tech uppercase tracking-wider text-[11px] font-semibold bg-navy/10 text-navy shrink-0">Real Assets</span>
+              </div>
+
+              <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-bold uppercase tracking-[0.03em] text-navy text-lg">Smalto</h3>
+                  <p class="text-sm text-slate-600">Next-generation European science-led oral-care consumer brand incubated from formulation to market.</p>
+                </div>
+                <span class="inline-flex self-start sm:self-center px-3 py-1 rounded-full font-tech uppercase tracking-wider text-[11px] font-semibold bg-astros-soft text-astros shrink-0">Consumer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Parameters -->
+  <section id="parameters" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="font-tech text-xs font-bold uppercase tracking-[0.28em] text-astros">Indicative Architecture</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[0.02em] text-navy mt-3 mb-4">
+          Proposed Fund Parameters
+        </h2>
+        <p class="text-slate-600">
+          Subject to final regulatory structuring and Limited Partner feedback during the current pre-launch consultation phase.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-xl border border-slate-200">
+          <div class="font-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 mb-2">Target Vehicle Size</div>
+          <div class="font-display text-2xl font-bold tracking-wide text-navy mb-2">~€20,000,000</div>
+          <p class="text-sm text-slate-600">Sized for high-conviction Seed lead/co-lead tickets and meaningful pro-rata reserves.</p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-slate-200">
+          <div class="font-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 mb-2">Stage Focus</div>
+          <div class="font-display text-2xl font-bold tracking-wide text-navy mb-2 uppercase">Seed (Selective Pre-Seed)</div>
+          <p class="text-sm text-slate-600">Backing teams with validated technical or commercial proof ready for structured scaling.</p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-slate-200">
+          <div class="font-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 mb-2">Sector & Geography</div>
+          <div class="font-display text-2xl font-bold tracking-wide text-navy mb-2 uppercase">Agnostic • Europe</div>
+          <p class="text-sm text-slate-600">Anchored in Iberia with global commercial ambition across B2B software, deep-tech, biotech, and consumer.</p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-slate-200">
+          <div class="font-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 mb-2">Initial Check Size</div>
+          <div class="font-display text-2xl font-bold tracking-wide text-navy mb-2">€300k – €1.0M</div>
+          <p class="text-sm text-slate-600">Flexible entry tickets with capacity to reserve follow-on capital for Series A inflection points.</p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-slate-200">
+          <div class="font-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 mb-2">Value-Add Cadence</div>
+          <div class="font-display text-2xl font-bold tracking-wide text-navy mb-2 uppercase">Embedded Operators</div>
+          <p class="text-sm text-slate-600">Direct support on GTM strategy, enterprise sales, governance, non-dilutive grants, and M&A positioning.</p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-slate-200">
+          <div class="font-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 mb-2">Current Status</div>
+          <div class="font-display text-2xl font-bold tracking-wide text-astros mb-2 uppercase">LP Market Sounding</div>
+          <p class="text-sm text-slate-600">Gathering expressions of interest from family offices, institutional LPs, and seasoned founders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Identity & SVG Asset Download -->
+  <section id="brand" class="py-20 bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6">
+          <span class="font-tech text-xs font-bold uppercase tracking-[0.28em] text-astros">Brand Symbolism</span>
+          <h2 class="font-display text-3xl font-bold uppercase tracking-[0.02em] mt-3 mb-4">
+            Precision & Trajectory
+          </h2>
+          <p class="text-slate-300 leading-relaxed mb-6">
+            Stripped down to its purest geometric essence, the mark unites an outer meridian ring representing institutional discipline with a diagonal <span class="text-astros font-semibold">Astros Orange</span> alidade axis and focal point—symbolizing clear direction, operational rigor, and catalytic acceleration.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <button id="download-svg-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-astros hover:bg-astros-hover text-white font-tech uppercase tracking-[0.1em] text-xs font-semibold transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+              </svg>
+              Download Vector Logo (.SVG)
+            </button>
+            <div class="flex items-center gap-3 font-tech text-xs text-slate-300">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-navy border border-white/40"></span> #002D62</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-astros"></span> #EB6E1F</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-white"></span> #FFFFFF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid sm:grid-cols-2 gap-6">
+          <!-- Dark Lockup Card -->
+          <div class="p-8 rounded-2xl bg-navy-dark border border-white/10 flex flex-col items-center justify-center text-center">
+            <svg class="w-20 h-20 mb-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="22" stroke="#FFFFFF" stroke-width="3"/>
+              <line x1="11" y1="53" x2="25" y2="39" stroke="#EB6E1F" stroke-width="3.2" stroke-linecap="square"/>
+              <line x1="39" y1="25" x2="53" y2="11" stroke="#EB6E1F" stroke-width="3.2" stroke-linecap="square"/>
+              <circle cx="32" cy="32" r="5" fill="#EB6E1F"/>
+            </svg>
+            <div class="font-display font-bold text-2xl tracking-[0.06em] text-white uppercase">
+              ASTRO<span class="text-astros">LAB</span>
+            </div>
+            <div class="font-tech text-[10px] font-semibold tracking-[0.44em] text-slate-400 uppercase mt-1.5">Ventures</div>
+          </div>
+
+          <!-- Light Lockup Card -->
+          <div class="p-8 rounded-2xl bg-white text-navy flex flex-col items-center justify-center text-center">
+            <svg class="w-20 h-20 mb-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="22" stroke="#002D62" stroke-width="3"/>
+              <line x1="11" y1="53" x2="25" y2="39" stroke="#EB6E1F" stroke-width="3.2" stroke-linecap="square"/>
+              <line x1="39" y1="25" x2="53" y2="11" stroke="#EB6E1F" stroke-width="3.2" stroke-linecap="square"/>
+              <circle cx="32" cy="32" r="5" fill="#EB6E1F"/>
+            </svg>
+            <div class="font-display font-bold text-2xl tracking-[0.06em] text-navy uppercase">
+              ASTRO<span class="text-astros">LAB</span>
+            </div>
+            <div class="font-tech text-[10px] font-semibold tracking-[0.44em] text-slate-500 uppercase mt-1.5">Ventures</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LP Interest Form Section -->
+  <section id="lp-interest" class="py-24 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-navy/5 p-8 sm:p-12">
+        <div class="max-w-2xl mb-10">
+          <span class="font-tech text-xs font-bold uppercase tracking-[0.28em] text-astros">LP Market Sounding</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[0.02em] text-navy mt-3 mb-4">
+            Express Preliminary LP Interest
+          </h2>
+          <p class="text-slate-600 leading-relaxed">
+            We are currently engaging with prospective Limited Partners to shape the final structure and first-close roadmap of AstroLab Ventures. Share your details below for a confidential introductory conversation with the founding partners.
+          </p>
+        </div>
+
+        <form id="lp-form" class="space-y-6">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="fullName" class="block font-tech uppercase tracking-[0.08em] text-xs font-bold text-navy mb-2">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" required placeholder="Jane Doe"
+                class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition-all text-sm" />
+            </div>
+            <div>
+              <label for="email" class="block font-tech uppercase tracking-[0.08em] text-xs font-bold text-navy mb-2">Work Email *</label>
+              <input type="email" id="email" name="email" required placeholder="jane@familyoffice.com"
+                class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition-all text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="organization" class="block font-tech uppercase tracking-[0.08em] text-xs font-bold text-navy mb-2">Organization / Family Office</label>
+              <input type="text" id="organization" name="organization" placeholder="Entity name (optional)"
+                class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition-all text-sm" />
+            </div>
+            <div>
+              <label for="investorType" class="block font-tech uppercase tracking-[0.08em] text-xs font-bold text-navy mb-2">Investor Profile *</label>
+              <select id="investorType" name="investorType" required
+                class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition-all text-sm bg-white">
+                <option value="">Select profile...</option>
+                <option value="Family Office">Single / Multi-Family Office</option>
+                <option value="Institutional / Fund of Funds">Institutional LP / Fund of Funds</option>
+                <option value="Founder / Operator Angel">Exited Founder / Operator Angel</option>
+                <option value="Corporate / Strategic">Corporate / Strategic Investor</option>
+                <option value="Other Qualified Investor">Other Qualified / Professional Investor</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="allocation" class="block font-tech uppercase tracking-[0.08em] text-xs font-bold text-navy mb-2">Indicative Ticket Range (Non-Binding)</label>
+            <select id="allocation" name="allocation"
+              class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition-all text-sm bg-white">
+              <option value="Exploratory / Prefer to discuss">Exploratory — Prefer to discuss directly</option>
+              <option value="€250k – €500k">€250k – €500k</option>
+              <option value="€500k – €1M">€500k – €1M</option>
+              <option value="€1M – €2.5M">€1M – €2.5M</option>
+              <option value="€2.5M+">€2.5M+ (Anchor / Lead LP)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="notes" class="block font-tech uppercase tracking-[0.08em] text-xs font-bold text-navy mb-2">Areas of Interest or Questions</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Tell us what resonates with your allocation strategy or any questions regarding the vehicle..."
+              class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition-all text-sm"></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <button type="submit" class="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-astros hover:bg-astros-hover text-white font-tech uppercase tracking-[0.12em] font-semibold text-xs shadow-md transition-all cursor-pointer">
+              Submit Expression of Interest
+            </button>
+            <span class="font-tech text-xs text-slate-500">
+              100% confidential • Non-binding preliminary inquiry
+            </span>
+          </div>
+        </form>
+
+        <!-- Confirmation Panel -->
+        <div id="form-success" class="hidden mt-8 p-6 rounded-2xl bg-navy text-white">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-astros flex items-center justify-center shrink-0 font-bold">
+              ✓
+            </div>
+            <div class="flex-1">
+              <h3 class="font-display font-bold uppercase tracking-wide text-lg">Thank you for registering your interest.</h3>
+              <p class="text-sm text-slate-200 mt-1 leading-relaxed">
+                Your preliminary LP profile has been prepared. Click below to dispatch it directly via your email client to the Venture Catalysts / AstroLab Ventures founding team, or copy the summary.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a id="mailto-trigger" href="#" class="inline-flex items-center px-4 py-2 rounded-lg bg-astros hover:bg-astros-hover text-white font-tech uppercase tracking-wider text-xs font-semibold transition-colors">
+                  Open in Email Client →
+                </a>
+                <button id="copy-summary-btn" type="button" class="inline-flex items-center px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-tech uppercase tracking-wider text-xs font-semibold transition-colors cursor-pointer">
+                  Copy Inquiry Summary
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulatory Disclaimer -->
+      <p class="mt-8 text-xs text-slate-500 leading-relaxed text-center max-w-3xl mx-auto">
+        <strong>Important Notice:</strong> This website is provided strictly for informational and exploratory market-sounding purposes. AstroLab Ventures is currently a proposed investment concept affiliated with Venture Catalysts and has not yet been formally established, authorized, or registered as a collective investment undertaking. Nothing on this page constitutes an offer to sell, a solicitation of an offer to buy, or a recommendation of any security or fund interest in any jurisdiction.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-dark text-slate-400 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="font-display font-bold text-lg text-white tracking-[0.06em] uppercase">
+          ASTRO<span class="text-astros">LAB</span> <span class="font-tech font-medium text-slate-400 text-xs tracking-[0.25em] ml-1">VENTURES</span>
+        </span>
+        <span class="text-slate-600">•</span>
+        <span class="font-tech text-xs">astrolabventures.com</span>
+      </div>
+
+      <div class="flex items-center gap-6 font-tech uppercase tracking-[0.12em] text-xs">
+        <a href="https://www.venture-catalysts.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+          Venture Catalysts
+        </a>
+        <a href="#thesis" class="hover:text-white transition-colors">Thesis</a>
+        <a href="#dna" class="hover:text-white transition-colors">Track Record</a>
+        <a href="#lp-interest" class="hover:text-white transition-colors">LP Inquiry</a>
+      </div>
+
+      <div class="font-tech text-xs text-slate-500">
+        © <span id="year"></span> AstroLab Ventures. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Current Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Download Standalone Minimalist Brand SVG
+    document.getElementById('download-svg-btn').addEventListener('click', function () {
+      const svgContent = `<svg width="680" height="200" viewBox="0 0 680 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="200" rx="20" fill="#FFFFFF"/>
+  <g transform="translate(48, 36)">
+    <circle cx="64" cy="64" r="46" stroke="#002D62" stroke-width="6"/>
+    <line x1="18" y1="110" x2="48" y2="80" stroke="#EB6E1F" stroke-width="6.5" stroke-linecap="square"/>
+    <line x1="80" y1="48" x2="110" y2="18" stroke="#EB6E1F" stroke-width="6.5" stroke-linecap="square"/>
+    <circle cx="64" cy="64" r="11" fill="#EB6E1F"/>
+  </g>
+  <text x="204" y="106" fill="#002D62" font-family="'Chakra Petch', 'Space Grotesk', Helvetica, Arial, sans-serif" font-weight="700" font-size="52" letter-spacing="4">ASTRO<tspan fill="#EB6E1F">LAB</tspan></text>
+  <text x="207" y="142" fill="#334155" font-family="'Space Grotesk', Helvetica, Arial, sans-serif" font-weight="600" font-size="20" letter-spacing="15">VENTURES</text>
+</svg>`;
+      const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'astrolab-ventures-logo.svg';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+
+    // LP Form Handling
+    const lpForm = document.getElementById('lp-form');
+    const successBox = document.getElementById('form-success');
+    const mailtoTrigger = document.getElementById('mailto-trigger');
+    const copyBtn = document.getElementById('copy-summary-btn');
+    let latestSummary = '';
+
+    lpForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const org = document.getElementById('organization').value.trim() || 'N/A';
+      const profile = document.getElementById('investorType').value;
+      const allocation = document.getElementById('allocation').value;
+      const notes = document.getElementById('notes').value.trim() || 'None provided';
+
+      latestSummary = [
+        'AstroLab Ventures — Preliminary LP Expression of Interest',
+        '--------------------------------------------------------',
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Organization: ${org}`,
+        `Investor Profile: ${profile}`,
+        `Indicative Ticket Range: ${allocation}`,
+        `Notes: ${notes}`
+      ].join('\n');
+
+      const subject = encodeURIComponent(`AstroLab Ventures — LP Interest (${name})`);
+      const body = encodeURIComponent(latestSummary);
+      mailtoTrigger.href = `mailto:info@venture-catalysts.com?subject=${subject}&body=${body}`;
+
+      successBox.classList.remove('hidden');
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    copyBtn.addEventListener('click', function () {
+      if (!latestSummary) return;
+      navigator.clipboard.writeText(latestSummary).then(() => {
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = 'Copied to Clipboard ✓';
+        setTimeout(() => { copyBtn.textContent = originalText; }, 2500);
+      });
+    });
+  </script>
+</body>
+</html>
