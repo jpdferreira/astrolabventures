@@ -350,15 +350,18 @@
             Express Preliminary LP Interest
           </h2>
           <p class="text-slate-600 leading-relaxed">
-            We are currently engaging with prospective Limited Partners to shape the final structure and first-close roadmap of AstroLab Ventures. Share your details below for a confidential introductory conversation with the founding partners.
+            We are currently engaging with prospective Limited Partners to shape the final structure and first-close roadmap of AstroLab Ventures. Submissions are delivered directly to <strong class="font-semibold text-navy">info@venture-catalysts.com</strong> for routing to Venture Catalysts.
           </p>
         </div>
 
         <form id="lp-form" class="space-y-6">
+          <!-- Honeypot anti-spam field -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
           <div class="grid sm:grid-cols-2 gap-6">
             <div>
               <label for="fullName" class="block font-tech uppercase tracking-[0.08em] text-xs font-bold text-navy mb-2">Full Name *</label>
-              <input type="text" id="fullName" name="fullName" required placeholder="Jane Doe"
+              <input type="text" id="fullName" name="name" required placeholder="Jane Doe"
                 class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition-all text-sm" />
             </div>
             <div>
@@ -376,7 +379,7 @@
             </div>
             <div>
               <label for="investorType" class="block font-tech uppercase tracking-[0.08em] text-xs font-bold text-navy mb-2">Investor Profile *</label>
-              <select id="investorType" name="investorType" required
+              <select id="investorType" name="investor_profile" required
                 class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition-all text-sm bg-white">
                 <option value="">Select profile...</option>
                 <option value="Family Office">Single / Multi-Family Office</option>
@@ -390,7 +393,7 @@
 
           <div>
             <label for="allocation" class="block font-tech uppercase tracking-[0.08em] text-xs font-bold text-navy mb-2">Indicative Ticket Range (Non-Binding)</label>
-            <select id="allocation" name="allocation"
+            <select id="allocation" name="indicative_ticket_range"
               class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition-all text-sm bg-white">
               <option value="Exploratory / Prefer to discuss">Exploratory — Prefer to discuss directly</option>
               <option value="€250k – €500k">€250k – €500k</option>
@@ -407,11 +410,11 @@
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <button type="submit" class="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-astros hover:bg-astros-hover text-white font-tech uppercase tracking-[0.12em] font-semibold text-xs shadow-md transition-all cursor-pointer">
+            <button id="submit-lp-btn" type="submit" class="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-astros hover:bg-astros-hover text-white font-tech uppercase tracking-[0.12em] font-semibold text-xs shadow-md transition-all cursor-pointer">
               Submit Expression of Interest
             </button>
             <span class="font-tech text-xs text-slate-500">
-              100% confidential • Non-binding preliminary inquiry
+              100% confidential • Routing tag: [ASTROLAB-LP-SOUNDING-VC]
             </span>
           </div>
         </form>
@@ -422,21 +425,20 @@
             <div class="w-10 h-10 rounded-full bg-astros flex items-center justify-center shrink-0 font-bold">
               ✓
             </div>
-            <div class="flex-1">
+            <div>
               <h3 class="font-display font-bold uppercase tracking-wide text-lg">Thank you for registering your interest.</h3>
               <p class="text-sm text-slate-200 mt-1 leading-relaxed">
-                Your preliminary LP profile has been prepared. Click below to dispatch it directly via your email client to the Venture Catalysts / AstroLab Ventures founding team, or copy the summary.
+                Your preliminary LP inquiry has been dispatched to <strong>info@venture-catalysts.com</strong> with routing tag <code class="px-1.5 py-0.5 rounded bg-white/10 text-astros font-mono text-xs">[ASTROLAB-LP-SOUNDING-VC]</code>. Our founding team will follow up directly.
               </p>
-              <div class="mt-4 flex flex-wrap gap-3">
-                <a id="mailto-trigger" href="#" class="inline-flex items-center px-4 py-2 rounded-lg bg-astros hover:bg-astros-hover text-white font-tech uppercase tracking-wider text-xs font-semibold transition-colors">
-                  Open in Email Client →
-                </a>
-                <button id="copy-summary-btn" type="button" class="inline-flex items-center px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-tech uppercase tracking-wider text-xs font-semibold transition-colors cursor-pointer">
-                  Copy Inquiry Summary
-                </button>
-              </div>
             </div>
           </div>
+        </div>
+
+        <!-- Error Panel -->
+        <div id="form-error" class="hidden mt-8 p-6 rounded-2xl bg-red-950 text-red-100 border border-red-800">
+          <p id="form-error-msg" class="text-sm leading-relaxed">
+            Unable to send your inquiry automatically right now. Please try again or reach out directly to info@venture-catalysts.com.
+          </p>
         </div>
       </div>
 
@@ -474,51 +476,58 @@
   </footer>
 
   <script>
-    // Current Year
+    const WEB3FORMS_ACCESS_KEY = '3bb5022e-0037-4bc7-bb00-adb6e3478874';
+
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // LP Form Handling
     const lpForm = document.getElementById('lp-form');
+    const submitBtn = document.getElementById('submit-lp-btn');
     const successBox = document.getElementById('form-success');
-    const mailtoTrigger = document.getElementById('mailto-trigger');
-    const copyBtn = document.getElementById('copy-summary-btn');
-    let latestSummary = '';
+    const errorBox = document.getElementById('form-error');
+    const errorMsg = document.getElementById('form-error-msg');
 
-    lpForm.addEventListener('submit', function (e) {
+    lpForm.addEventListener('submit', async function (e) {
       e.preventDefault();
-      const name = document.getElementById('fullName').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const org = document.getElementById('organization').value.trim() || 'N/A';
-      const profile = document.getElementById('investorType').value;
-      const allocation = document.getElementById('allocation').value;
-      const notes = document.getElementById('notes').value.trim() || 'None provided';
+      successBox.classList.add('hidden');
+      errorBox.classList.add('hidden');
 
-      latestSummary = [
-        'AstroLab Ventures — Preliminary LP Expression of Interest',
-        '--------------------------------------------------------',
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Organization: ${org}`,
-        `Investor Profile: ${profile}`,
-        `Indicative Ticket Range: ${allocation}`,
-        `Notes: ${notes}`
-      ].join('\n');
+      const formData = new FormData(lpForm);
+      const name = (formData.get('name') || '').toString().trim();
+      const userEmail = (formData.get('email') || '').toString().trim();
+      const routingCode = '[ASTROLAB-LP-SOUNDING-VC]';
 
-      const subject = encodeURIComponent(`AstroLab Ventures — LP Interest (${name})`);
-      const body = encodeURIComponent(latestSummary);
-      mailtoTrigger.href = `mailto:info@venture-catalysts.com?subject=${subject}&body=${body}`;
+      formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+      formData.append('subject', `${routingCode} AstroLab Ventures — LP Interest (${name})`);
+      formData.append('from_name', 'AstroLab Ventures LP Sounding');
+      formData.append('replyto', userEmail);
+      formData.append('routing_code', routingCode);
 
-      successBox.classList.remove('hidden');
-      successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
 
-    copyBtn.addEventListener('click', function () {
-      if (!latestSummary) return;
-      navigator.clipboard.writeText(latestSummary).then(() => {
-        const originalText = copyBtn.textContent;
-        copyBtn.textContent = 'Copied to Clipboard ✓';
-        setTimeout(() => { copyBtn.textContent = originalText; }, 2500);
-      });
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await response.json();
+
+        if (data.success) {
+          lpForm.reset();
+          successBox.classList.remove('hidden');
+          successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          errorMsg.textContent = data.message || 'Submission could not be completed. Please try again.';
+          errorBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorMsg.textContent = 'Network error while sending your inquiry. Please try again.';
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
     });
   </script>
 </body>
